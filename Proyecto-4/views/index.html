@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API de alumnos</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <!-- Encabezado con fecha, descripcion y cambio de tema -->
+    <header class="encabezado">
+      <div>
+        <!-- La fecha se completa desde main.js en formato DD/MM/AAAA -->
+        <p id="fechaActual" class="fecha" aria-live="polite"></p>
+        <h1>Alumnos de la API propia</h1>
+        <p class="descripcion">
+          El boton consulta la ruta POST /api/alumnos creada con Node.js y Express.
+        </p>
+      </div>
+
+      <!-- Boton que alterna entre modo dia y modo noche -->
+      <button id="btnTema" class="boton-secundario" type="button" aria-label="Cambiar tema">
+        Modo noche
+      </button>
+    </header>
+
+    <!-- Control que consulta la ruta POST local -->
+    <section class="acciones" aria-label="Consulta de alumnos">
+      <button id="btnAlumnos" type="button">Mostrar alumnos</button>
+    </section>
+
+    <!-- Mensaje de estado y tarjetas creadas con los alumnos recibidos -->
+    <p id="estado" class="estado" aria-live="polite">Presiona el boton para consultar la API.</p>
+    <section id="listaAlumnos" class="lista-tarjetas" aria-label="Alumnos recibidos"></section>
+  </main>
+
+  <!-- Script principal con la consulta POST a la API propia -->
+  <script src="/scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de usuarios</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <!-- Encabezado con fecha, descripcion y selector de tema -->
+    <header class="encabezado">
+      <div>
+        <!-- La fecha se completa desde main.js en formato DD/MM/AAAA -->
+        <p id="fechaActual" class="fecha" aria-live="polite"></p>
+        <h1>Buscador de usuarios</h1>
+        <p class="descripcion">
+          Los usuarios se cargan mediante POST, se guardan en un array y se filtran por nombre.
+        </p>
+      </div>
+
+      <!-- Boton que alterna entre modo dia y modo noche -->
+      <button id="btnTema" class="boton-secundario" type="button" aria-label="Cambiar tema">
+        Modo noche
+      </button>
+    </header>
+
+    <!-- Buscador que se habilita cuando los usuarios ya fueron cargados -->
+    <section class="panel-busqueda" aria-label="Buscador">
+      <label for="buscador">Buscar por nombre</label>
+      <input id="buscador" type="text" placeholder="Ejemplo: Leanne" disabled>
+    </section>
+
+    <!-- Mensaje de estado y contenedor de resultados filtrados -->
+    <p id="estado" class="estado" aria-live="polite">Cargando usuarios...</p>
+    <section id="listaUsuarios" class="lista-tarjetas" aria-label="Usuarios filtrados"></section>
+  </main>
+
+  <!-- Script principal con la consulta POST y el filtrado -->
+  <script src="/scripts/main.js"></script>
+</body>
+</html>

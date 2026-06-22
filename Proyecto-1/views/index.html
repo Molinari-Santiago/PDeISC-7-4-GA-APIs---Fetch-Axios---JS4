@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios con Fetch y Axios</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <!-- Encabezado con fecha generada por JavaScript y descripcion del ejercicio -->
+    <header class="encabezado">
+      <div>
+        <!-- La fecha se completa desde main.js en formato DD/MM/AAAA -->
+        <p id="fechaActual" class="fecha" aria-live="polite"></p>
+        <h1>Usuarios de una API publica</h1>
+        <p class="descripcion">
+          Consulta usuarios mediante POST. Un boton utiliza Fetch y el otro Axios.
+        </p>
+      </div>
+
+      <!-- Boton que alterna entre modo dia y modo noche -->
+      <button id="btnTema" class="boton-secundario" type="button" aria-label="Cambiar tema">
+        Modo noche
+      </button>
+    </header>
+
+    <!-- Controles para consultar la API publica -->
+    <section class="acciones" aria-label="Consultas disponibles">
+      <button id="btnFetch" type="button">Consultar con Fetch</button>
+      <button id="btnAxios" type="button">Consultar con Axios</button>
+    </section>
+
+    <!-- Mensaje de estado y contenedor donde se crean las tarjetas -->
+    <p id="estado" class="estado" aria-live="polite">Elegir una consulta para cargar usuarios.</p>
+    <section id="listaUsuarios" class="lista-tarjetas" aria-label="Usuarios obtenidos"></section>
+  </main>
+
+  <!-- Axios se usa para comparar la consulta POST con Fetch -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/scripts/main.js"></script>
+</body>
+</html>

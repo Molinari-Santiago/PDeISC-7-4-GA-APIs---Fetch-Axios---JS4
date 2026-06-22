@@ -1,0 +1,250 @@
+﻿/* Variables del tema claro usadas por toda la interfaz */
+:root {
+  --fondo: #edf2f7;
+  --panel: #ffffff;
+  --texto: #172033;
+  --texto-suave: #546179;
+  --borde: #d7dee9;
+  --primario: #0f766e;
+  --primario-hover: #115e59;
+  --acento: #f59e0b;
+  --error: #b42318;
+  --exito: #047857;
+  --sombra: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+/* Ajuste base para evitar desbordes horizontales */
+* {
+  box-sizing: border-box;
+}
+
+/* Estilos generales de la pagina */
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Colores usados cuando JavaScript activa el modo noche */
+body.tema-noche {
+  --fondo: #101828;
+  --panel: #1f2937;
+  --texto: #f8fafc;
+  --texto-suave: #cbd5e1;
+  --borde: #334155;
+  --primario: #22c55e;
+  --primario-hover: #16a34a;
+  --acento: #fbbf24;
+  --error: #fca5a5;
+  --exito: #86efac;
+  --sombra: 0 18px 45px rgba(0, 0, 0, 0.32);
+}
+
+/* width y min-height hacen que el contenedor use toda la pantalla disponible */
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  background: var(--fondo);
+}
+
+/* Encabezado con descripcion y boton de tema */
+.encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Fecha generada desde JavaScript */
+.fecha {
+  margin: 0 0 8px;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* Textos informativos y mensajes de estado */
+.descripcion,
+.estado {
+  max-width: 860px;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* Flexbox permite que botones, formularios y buscador bajen de linea si falta espacio */
+.acciones,
+.formulario,
+.panel-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.formulario,
+.panel-busqueda {
+  align-items: stretch;
+  max-width: 760px;
+}
+
+/* Los campos del formulario crecen o se acomodan sin salirse de la pantalla */
+.campo {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+/* Controles interactivos compartidos */
+button,
+input {
+  min-height: 46px;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+}
+
+input:focus {
+  border-color: var(--primario);
+  outline: 3px solid color-mix(in srgb, var(--primario) 24%, transparent);
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  background: var(--primario);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+/* Efecto hover principal de los botones */
+button:hover {
+  transform: translateY(-2px);
+  background: var(--primario-hover);
+  box-shadow: var(--sombra);
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Variante visual para el boton de tema */
+.boton-secundario {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+.boton-secundario:hover {
+  color: #ffffff;
+  border-color: var(--primario-hover);
+}
+
+/* Las tarjetas se acomodan automaticamente segun el ancho disponible */
+.lista-tarjetas,
+.lista-usuarios,
+.lista-alumnos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Tarjetas creadas dinamicamente desde JavaScript */
+.tarjeta {
+  min-height: 160px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--sombra);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+/* Efecto hover y estado temporal agregado por mouseenter */
+.tarjeta:hover,
+.tarjeta.sobre-tarjeta {
+  transform: translateY(-4px);
+  border-color: var(--primario);
+}
+
+/* Estado visual activado con doble clic */
+.tarjeta.seleccionada {
+  border-color: var(--acento);
+  outline: 3px solid color-mix(in srgb, var(--acento) 30%, transparent);
+}
+
+.tarjeta h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.tarjeta p {
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta small {
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+/* Colores para mensajes de validacion */
+.error {
+  color: var(--error);
+}
+
+.exito {
+  color: var(--exito);
+}
+
+/* El media query adapta la interfaz para celulares */
+@media (max-width: 640px) {
+  .contenedor {
+    padding: 20px;
+  }
+
+  .encabezado {
+    flex-direction: column;
+  }
+
+  /* En celulares las tarjetas ocupan una fila completa */
+  .lista-tarjetas,
+  .lista-usuarios,
+  .lista-alumnos {
+    grid-template-columns: 1fr;
+  }
+
+  /* En celulares los botones ocupan todo el ancho disponible */
+  button {
+    width: 100%;
+  }
+}

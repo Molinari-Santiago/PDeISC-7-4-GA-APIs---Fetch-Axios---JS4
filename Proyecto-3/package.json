@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "name": "03-buscador-usuarios",
+  "description": "Obtiene usuarios mediante POST y los filtra por nombre."
+}

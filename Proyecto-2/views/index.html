@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario con POST</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <!-- Encabezado con fecha, descripcion y boton de tema -->
+    <header class="encabezado">
+      <div>
+        <!-- La fecha se completa desde main.js en formato DD/MM/AAAA -->
+        <p id="fechaActual" class="fecha" aria-live="polite"></p>
+        <h1>Registrar usuario</h1>
+        <p class="descripcion">
+          El formulario envia nombre y email mediante Axios POST y muestra el usuario registrado.
+        </p>
+      </div>
+
+      <!-- Boton que alterna entre modo dia y modo noche -->
+      <button id="btnTema" class="boton-secundario" type="button" aria-label="Cambiar tema">
+        Modo noche
+      </button>
+    </header>
+
+    <!-- Formulario validado antes de enviar datos a la API propia -->
+    <form id="formUsuario" class="formulario">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <button id="btnEnviar" type="submit">Enviar usuario</button>
+    </form>
+
+    <!-- Mensaje de estado y tarjeta del ultimo usuario creado -->
+    <p id="estado" class="estado" aria-live="polite">Completa el formulario para registrar un usuario.</p>
+    <section id="resultado" class="lista-tarjetas" aria-label="Ultimo usuario registrado"></section>
+
+    <!-- Lista completa de usuarios guardados en el array del servidor -->
+    <section class="registered-users" aria-labelledby="tituloUsuariosRegistrados">
+      <h2 id="tituloUsuariosRegistrados">Usuarios registrados</h2>
+      <p id="contadorUsuarios" class="estado" aria-live="polite">Usuarios registrados: 0</p>
+      <div id="listaUsuarios" class="lista-tarjetas users" aria-label="Usuarios registrados"></div>
+    </section>
+  </main>
+
+  <!-- Axios realiza el envio POST del formulario -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/scripts/main.js"></script>
+</body>
+</html>
+
